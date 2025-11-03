@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Báo Cáo Model</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải phông chữ Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- CSS Chung -->
+   <link rel="stylesheet" href="../FE_WEB/assets/css/style.css">
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header / Navbar -->
+    <header class="bg-white shadow-md">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0 flex items-center">
+                    <svg class="h-8 w-8 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
+                    </svg>
+                    <span class="font-bold text-xl ml-2 text-gray-800">StrokeCheck</span>
+                </div>
+                <div class="hidden md:flex md:space-x-4">
+                    <a href="index.html" class="nav-link px-3 py-2 rounded-md text-sm font-medium">Dự đoán</a>
+                    <a href="history.html" class="nav-link px-3 py-2 rounded-md text-sm font-medium">Lịch sử</a>
+                    <a href="model.html" class="nav-link px-3 py-2 rounded-md text-sm font-medium">Báo cáo Model</a>
+                    <a href="settings.html" class="nav-link px-3 py-2 rounded-md text-sm font-medium">Cấu hình</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- Trang 3: Báo cáo Model (Model Report) -->
+        <div id="page-model" class="page active">
+            <div class="max-w-4xl mx-auto bg-white p-6 sm:p-8 rounded-lg shadow-lg">
+                <h1 class="text-2xl font-bold text-gray-900 mb-6">Báo cáo Hiệu suất Model</h1>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Metrics -->
+                    <div class="bg-gray-50 p-5 rounded-lg border border-gray-200">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-3">Chỉ số Đánh giá (Metrics)</h3>
+                        <ul class="space-y-2 text-sm">
+                            <li class="flex justify-between"><span>Accuracy:</span> <span class="font-medium">0.95</span></li>
+                            <li class="flex justify-between"><span>Precision (Lớp 1):</span> <span class="font-medium">0.88</span></li>
+                            <li class="flex justify-between"><span>Recall (Lớp 1):</span> <span class="font-medium">0.85</span></li>
+                            <li class="flex justify-between"><span>F1-Score (Lớp 1):</span> <span class="font-medium">0.86</span></li>
+                            <li class="flex justify-between"><span>ROC-AUC:</span> <span class="font-medium">0.92</span></li>
+                            <li class="flex justify-between"><span>PR-AUC:</span> <span class="font-medium">0.89</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Model Info -->
+                    <div class="bg-gray-50 p-5 rounded-lg border border-gray-200">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-3">Thông tin Model & Dữ liệu</h3>
+                        <ul class="space-y-2 text-sm">
+                            <li class="flex justify-between"><span>Model Version:</span> <span class="font-medium">model_v1.0.pkl</span></li>
+                            <li class="flex justify-between"><span>Ngày huấn luyện:</span> <span class="font-medium">2025-10-30</span></li>
+                            <li class="flex justify-between"><span>Ngưỡng (Threshold):</span> <span class="font-medium">0.35</span></li>
+                            <li class="flex justify-between"><span>Dữ liệu Train/Test:</span> <span class="font-medium">4080 / 1020</span></li>
+                            <li class="flex justify-between"><span>Tỉ lệ lớp (Stroke):</span> <span class="font-medium">4.8% (Mất cân bằng)</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Confusion Matrix -->
+                <div class="mt-6">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">Ma trận Nhầm lẫn (Confusion Matrix)</h3>
+                    <div class="bg-gray-50 p-5 rounded-lg border border-gray-200 flex justify-center items-center">
+                        <!-- Giả lập hình ảnh Ma trận nhầm lẫn -->
+                        <div class="w-64 h-64 bg-white border-2 border-gray-300 flex flex-col">
+                            <div class="flex-1 flex">
+                                <div class="w-1/2 flex items-center justify-center flex-col text-center p-2 border-r border-b border-gray-200">
+                                    <span class="text-2xl font-bold text-green-600">950</span>
+                                    <span class="text-xs text-gray-500">True Negative (TN)</span>
+                                </div>
+                                <div class="w-1/2 flex items-center justify-center flex-col text-center p-2 border-b border-gray-200">
+                                    <span class="text-2xl font-bold text-red-600">20</span>
+                                    <span class="text-xs text-gray-500">False Positive (FP)</span>
+                                </div>
+                            </div>
+                            <div class="flex-1 flex">
+                                <div class="w-1/2 flex items-center justify-center flex-col text-center p-2 border-r border-gray-200">
+                                    <span class="text-2xl font-bold text-red-600">8</span>
+                                    <span class="text-xs text-gray-500">False Negative (FN)</span>
+                                </div>
+                                <div class="w-1/2 flex items-center justify-center flex-col text-center p-2">
+                                    <span class="text-2xl font-bold text-green-600">42</span>
+                                    <span class="text-xs text-gray-500">True Positive (TP)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 mt-12">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 text-center text-sm text-gray-500">
+            <span>App Version: 1.0.0</span>
+            <span class="mx-2">|</span>
+            <a href="#" class="text-blue-600 hover:underline">Documentation</a>
+        </div>
+    </footer>
+
+    <!-- Global: Toast/Alert Container -->
+    <div id="toast-container" class="fixed top-5 right-5 z-50 space-y-3 w-full max-w-xs">
+    </div>
+
+    <!-- JavaScript -->
+    <script src="../FE_WEB/assets/js/ui.js" defer></script>
+</body>
+</html>
